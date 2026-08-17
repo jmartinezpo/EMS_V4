@@ -1,0 +1,50 @@
+=== Resumen estadístico para el reporte ===
+
+[Forecast]
+  Persistence elegido en 4/24 días
+  SARIMAX elegido en 20/24 días
+  RMSE DA test medio:  2.357 kW
+  RMSE ID test medio:  1.206 kW
+  Mejora ID−DA medio:  1.151 kW  (mediana 0.619)
+  Días donde ID empeora a DA: 4/24
+
+[LP]
+  ENS LP > 0 en 70/120 evaluaciones
+  Curt LP > 0 en 19/120 evaluaciones
+  Días con ENS_LP > 0 (todos arquetipos): 24
+
+[MPC]
+  ENS MPC > 0 en 115/120 evaluaciones
+  Curt MPC > 0 en 107/120 evaluaciones
+  MPC mejora costo (dcost<0):     13/120
+  MPC mejora ENS (dens<0):        14/120
+  MPC empeora ENS (dens>0):       101/120
+  MPC empata ENS (dens=0):        5/120
+  Costo del aseguramiento medio:  1134.1 USD (mediana 464.6)
+
+[Matriz de correlación (clave)]
+                   ghi_total  ghi_std  rmse_da_test  rmse_id_test  tracking_rmse_kw  dens_abs  dcurt_abs  dutil_abs  dcost_abs  cycling_extra_mpc  assurance_cost  coverage_real
+ghi_total              1.000    0.904        -0.821        -0.533            -0.526    -0.822      0.618      0.653     -0.821              0.653          -0.821          0.056
+ghi_std                0.904    1.000        -0.681        -0.491            -0.480    -0.739      0.560      0.590     -0.738              0.590          -0.738          0.075
+rmse_da_test          -0.821   -0.681         1.000         0.727             0.572     0.798     -0.467     -0.687      0.798             -0.687           0.798          0.021
+rmse_id_test          -0.533   -0.491         0.727         1.000             0.387     0.583     -0.359     -0.513      0.582             -0.513           0.582          0.042
+tracking_rmse_kw      -0.526   -0.480         0.572         0.387             1.000     0.465     -0.405     -0.507      0.464             -0.507           0.464          0.155
+dens_abs              -0.822   -0.739         0.798         0.583             0.465     1.000     -0.593     -0.641      1.000             -0.641           1.000         -0.243
+dcurt_abs              0.618    0.560        -0.467        -0.359            -0.405    -0.593      1.000      0.147     -0.590              0.147          -0.590          0.123
+dutil_abs              0.653    0.590        -0.687        -0.513            -0.507    -0.641      0.147      1.000     -0.642              1.000          -0.642         -0.318
+dcost_abs             -0.821   -0.738         0.798         0.582             0.464     1.000     -0.590     -0.642      1.000             -0.642           1.000         -0.244
+cycling_extra_mpc      0.653    0.590        -0.687        -0.513            -0.507    -0.641      0.147      1.000     -0.642              1.000          -0.642         -0.318
+assurance_cost        -0.821   -0.738         0.798         0.582             0.464     1.000     -0.590     -0.642      1.000             -0.642           1.000         -0.244
+coverage_real          0.056    0.075         0.021         0.042             0.155    -0.243      0.123     -0.318     -0.244             -0.318          -0.244          1.000
+
+[Sensibilidad al tipo de día por arquetipo: σ ENS_MPC / μ ENS_MPC]
+  Residencial: μ=4.31, σ=6.17, CV=1.43
+  Rural: μ=7.66, σ=9.47, CV=1.24
+  Mixto urbano: μ=28.65, σ=19.59, CV=0.68
+  Inst. diurno: μ=18.22, σ=15.76, CV=0.86
+  Inst. crítico: μ=32.24, σ=17.60, CV=0.55
+
+[Modelos por categoría]
+  clear: {'persistence': np.int64(4), 'sarimax': np.int64(4)}
+  partial: {'sarimax': np.int64(8)}
+  cloudy: {'sarimax': np.int64(8)}

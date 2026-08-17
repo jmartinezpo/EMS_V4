@@ -1,0 +1,6 @@
+paths:
+  root: "."
+  archetypes: "data/archetypes"
+  results: "results"
+  nasa_cache: "data/nasa_cache"
+

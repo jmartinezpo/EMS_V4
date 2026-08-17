@@ -1,0 +1,76 @@
+# =============================================================================
+# EMS_V4 — .gitignore
+# Generado en la auditoría de pre-publicación (ver AUDITORIA_ANEXOS.md)
+# =============================================================================
+
+# --- Entornos virtuales ---
+venv/
+.venv/
+env/
+ENV/
+
+# --- Artefactos de Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.eggs/
+build/
+dist/
+
+# --- Datos pesados regenerables (pipeline principal) ---
+# IMPORTANTE: data/archetypes/ NO se toca aquí — debe publicarse siempre.
+# NOTA: data/nasa_cache/ no existe — el código no implementa ninguna caché
+# (ver AUDITORIA_ANEXOS.md, Sección 10). No se declara aquí a propósito.
+data/raw/*
+data/processed/*
+*.parquet
+
+# Conservar la estructura de carpetas vacías
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# --- Resultados regenerables (se recrean al ejecutar el pipeline) ---
+results/*
+!results/.gitkeep
+
+# --- Backups de desarrollo con timestamp (no forman parte del repo declarado) ---
+*_backup_FASEA_*/
+
+# --- experiments/: publicar solo código y tablas ligeras ---
+# Se excluyen las 26 subcarpetas de corridas individuales (parquet/PNG pesados
+# por corrida) de los dos sitios del experimento multi-día.
+experiments/bogota/*/
+experiments/guajira/*/
+
+# --- Documentos internos de trabajo (informes, diagnósticos, notas de sesión) ---
+# No deben publicarse en el repositorio público de la tesis.
+# Lista explícita (los 11 identificados en la auditoría de Fase 1):
+/DIAGNOSTICO_TECNICO_EMS_V4.md
+/EMS_Documentation.md
+/INFORME_AUDITORIA_EMS_V4.md
+/INFORME_FASE2_EMS_V4.md
+/AUDITORIA_ANEXOS.md
+experiments/INFORME_FASEA.md
+experiments/INFORME_FASEB.md
+experiments/INFORME_HOTFIX_ENCODING.md
+experiments/README_FASEB.md
+experiments/analysis/INFORME_ITERACION_COSTO.md
+experiments/analysis/findings_report.md
+
+# Regla defensiva: cualquier .md en la raíz o dentro de experiments/ que no
+# se haya identificado explícitamente arriba, salvo el README.md de la raíz.
+/*.md
+!/README.md
+experiments/**/*.md
+
+# --- Sistema operativo ---
+.DS_Store
+Thumbs.db
+
+# --- Editor / herramientas de desarrollo ---
+.vscode/
+.idea/
+*.swp
+.claude/
+CLAUDE.md

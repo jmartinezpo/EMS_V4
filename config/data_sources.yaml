@@ -1,0 +1,12 @@
+data_sources:
+  primary: "NASA"
+  nasa:
+    temporal_resolution: 1
+    var: "ALLSKY_SFC_SW_DWN"
+    extra_vars: ["ALLSKY_SFC_LW_DWN", "CLRSKY_SFC_SW_DWN"]
+  qc:
+    min_ghi: 0
+    max_ghi: 1400
+  labeling:
+    source: "NASA"
+

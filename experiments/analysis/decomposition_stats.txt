@@ -1,0 +1,52 @@
+# Descomposición del costo (LP y MPC) - Estadísticas
+# Pesos: C_ENS=100, C_curt=1, C_cycle=0.1  (USD/kWh)
+
+## 1. Composición media del costo total
+  - LP: ENS=99.03%  Curt= 0.11%  Cycle= 0.86%   (cost_total Σ = 84,143.7 USD)
+  - MPC: ENS=99.27%  Curt= 0.45%  Cycle= 0.28%   (cost_total Σ = 220,234.8 USD)
+
+## 2. Premio del aseguramiento (dcost = MPC − LP)
+  - dcost_ens_abs       >0: 101  <0:  14  =0:   5   media=+1127.48  mediana=+458.47  max=+5462.76  min=-1162.32
+  - dcost_curt_abs      >0: 101  <0:   7  =0:  12   media=+7.53  mediana=+2.45  max=+44.88  min=-12.07
+  - dcost_cycle_abs     >0:  27  <0:  93  =0:   0   media=-0.92  mediana=-0.90  max=+2.91  min=-5.81
+  - dcost_abs           >0: 107  <0:  13  =0:   0   media=+1134.09  mediana=+464.65  max=+5456.97  min=-1140.35
+
+## 3. Composición del premio por arquetipo
+  arquetipo                    n    ENS_LP      Δens     Δcurt    Δcycle     Δcost
+  institucional_critico       24     16.03  +1621.65    +10.94     -2.13  +1630.46
+  institucional_diurno        24      3.98  +1424.68     +4.47     -0.05  +1429.10
+  mixto_urbano                24     14.72  +1393.32     +2.57     +0.48  +1396.37
+  residencial                 24      0.00   +431.27    +10.87     -1.50   +440.64
+  rural                       24      0.00   +766.48     +8.81     -1.40   +773.89
+
+## 4. Composición del premio por categoría climática
+  categoría     n      Δens     Δcurt    Δcycle     Δcost  | %ens   %curt  %cycle
+  clear        40   +150.14    +14.09     -0.14   +164.09  |  91.5    8.6   -0.1
+  partial      40   +313.96     +8.72     -0.00   +322.68  |  97.3    2.7   -0.0
+  cloudy       40  +2918.34     -0.22     -2.61  +2915.51  | 100.1   -0.0   -0.1
+
+## 5. Composición del premio: arquetipos sobredimensionados vs cortos
+  ENS_LP=0 (sobredimensionados)             n= 50   %premio: ENS= 98.8  Curt=  1.4  Cycle= -0.2   Σ Δcost=+32608.1 USD
+  ENS_LP>0 (estructuralmente cortos)        n= 70   %premio: ENS= 99.6  Curt=  0.4  Cycle= -0.0   Σ Δcost=+103483.1 USD
+
+## 6. Casos sobresalientes
+### Top-5 mayor cycling extra del MPC (Δcycle):
+  bogota   mixto_urbano           partial  2024-09-27  Δens=+607.46 Δcurt=  +0.27 Δcycle=  +2.91  Δcost=+610.65
+  bogota   mixto_urbano           partial  2024-03-07  Δens=+541.59 Δcurt=  +0.56 Δcycle=  +2.77  Δcost=+544.92
+  bogota   mixto_urbano           partial  2024-11-09  Δens= +43.72 Δcurt=  +1.79 Δcycle=  +2.77  Δcost= +48.28
+  guajira  mixto_urbano           clear    2024-07-14  Δens=+598.80 Δcurt=  +0.25 Δcycle=  +2.55  Δcost=+601.60
+  bogota   mixto_urbano           clear    2024-07-10  Δens=  +8.89 Δcurt=  +1.98 Δcycle=  +2.55  Δcost= +13.41
+
+### Top-5 mayor curtailment extra del MPC (Δcurt):
+  bogota   institucional_critico  clear    2024-06-01  Δens= -15.27 Δcurt= +44.88 Δcycle=  -1.36  Δcost= +28.25
+  bogota   institucional_critico  clear    2024-10-01  Δens= -51.99 Δcurt= +33.03 Δcycle=  -1.46  Δcost= -20.41
+  bogota   institucional_critico  clear    2024-08-11  Δens=+102.13 Δcurt= +30.28 Δcycle=  -1.63  Δcost=+130.78
+  bogota   institucional_critico  clear    2024-02-13  Δens=+211.26 Δcurt= +26.71 Δcycle=  -1.12  Δcost=+236.85
+  bogota   residencial            clear    2024-06-01  Δens=  +0.00 Δcurt= +26.22 Δcycle=  -0.36  Δcost= +25.86
+
+### Top-5 mayor ENS extra del MPC (Δens):
+  guajira  institucional_critico  cloudy   2024-05-21  Δens=+5462.76 Δcurt=  +0.02 Δcycle=  -5.81  Δcost=+5456.97
+  guajira  mixto_urbano           cloudy   2024-05-21  Δens=+5059.21 Δcurt=  +0.00 Δcycle=  -2.57  Δcost=+5056.64
+  guajira  institucional_diurno   cloudy   2024-05-21  Δens=+4742.09 Δcurt=  +0.05 Δcycle=  -1.17  Δcost=+4740.96
+  bogota   mixto_urbano           cloudy   2024-02-02  Δens=+4124.95 Δcurt=  +0.00 Δcycle=  -2.65  Δcost=+4122.30
+  bogota   institucional_critico  cloudy   2024-02-02  Δens=+4108.45 Δcurt=  -0.21 Δcycle=  -4.41  Δcost=+4103.83

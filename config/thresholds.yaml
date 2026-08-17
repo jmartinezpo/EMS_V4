@@ -1,0 +1,6 @@
+thresholds:
+  min_ghi_day: 20
+  max_cloudindex: 12
+  min_points_day: 18
+  clear_day_fraction: 0.6
+

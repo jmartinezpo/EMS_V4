@@ -1,0 +1,35 @@
+========================================================================
+ REPORTE DE CONSOLIDACIÓN 
+========================================================================
+Filas totales: 120 (esperado 120)
+Días únicos: 24 (esperado 24)
+Arquetipos únicos: 5 (esperado 5)
+
+Distribución por sitio × categoría_planeada:
+site     category_planned
+bogota   clear               5
+         cloudy              5
+         partial             5
+guajira  clear               3
+         cloudy              3
+         partial             3
+
+Coincidencia categoría planeada vs observada:
+  100.0% de filas con etiqueta coincidente
+
+NaN por columna (solo las que tienen NaN):
+dens_pct      50
+dcurt_pct    101
+
+Estadísticas descriptivas (KPIs principales):
+        ens_lp  ens_mpc  curt_lp  curt_mpc  util_bess_lp  util_bess_mpc   cost_lp  cost_mpc  rmse_da_test  rmse_id_test
+count  120.000  120.000  120.000   120.000       120.000        120.000   120.000   120.000       120.000       120.000
+mean     6.944   18.219    0.743     8.276        60.429         51.234   701.197  1835.290         2.357         1.206
+std      7.115   18.159    2.772     9.547        24.825         22.345   711.691  1809.861         1.673         0.524
+min      0.000    0.000    0.000     0.000        24.201         16.804     3.066    25.613         0.424         0.352
+25%      0.000    1.815    0.000     0.195        44.871         33.609     6.524   198.190         0.934         0.800
+50%      4.444   15.231    0.000     3.498        60.865         52.408   446.995  1529.887         1.674         1.127
+75%     14.743   23.344    0.000    15.355        68.222         61.163  1481.587  2337.665         3.989         1.646
+max     17.862   69.350   17.696    44.883       104.690         97.885  1796.452  6939.149         6.748         2.169
+
+Sin incidencias.

@@ -1,0 +1,22 @@
+battery:
+  capacity_kwh: 60
+  soc_min: 0.2
+  soc_max: 1.0
+  c_rate: 0.5
+  # Parámetros para LP
+  charge_power_kw: 30
+  discharge_power_kw: 30
+  eff_charge: 0.95
+  eff_discharge: 0.95
+  soc_init_kwh: 30
+
+pv:
+  nominal_kw: 25
+
+inverter:
+  max_power_kw: 20
+
+general:
+  timestep_hours: 1
+  timezone: "America/Bogota"
+
